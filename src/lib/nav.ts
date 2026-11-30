@@ -4,6 +4,7 @@ import {
 	Calendar,
 	CalendarDays,
 	ChartColumn,
+	FileChartColumn,
 	House,
 } from "lucide-react";
 
@@ -30,6 +31,12 @@ export const navItems: NavItem[] = [
 		label: "Ocupación",
 		to: "/occupancy",
 		icon: ChartColumn,
+		roles: [Role.Admin],
+	},
+	{
+		label: "Reportes",
+		to: "/reports",
+		icon: FileChartColumn,
 		roles: [Role.Admin],
 	},
 ];

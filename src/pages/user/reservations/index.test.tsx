@@ -40,9 +40,16 @@ const salaB: Space = {
 	spaceType: "shared_space",
 };
 
+const upcomingDate = (() => {
+	const date = new Date();
+	date.setDate(date.getDate() + 3);
+	const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+	return local.toISOString().slice(0, 10);
+})();
+
 const upcoming: Reservation = {
 	id: 1,
-	date: "2026-11-10",
+	date: upcomingDate,
 	startTime: "09:00",
 	endTime: "10:00",
 	status: "confirmed",
@@ -149,7 +156,7 @@ describe("UserReservationsPage", () => {
 		await waitFor(() => {
 			expect(reservationsService.update).toHaveBeenCalledWith(1, {
 				spaceId: 3,
-				date: "2026-11-10",
+				date: upcomingDate,
 				startTime: "09:30",
 				endTime: "10:00",
 				seatsReserved: 1,
