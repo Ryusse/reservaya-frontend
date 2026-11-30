@@ -14,6 +14,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
+import { Route as AuthedNotificationsRouteImport } from './routes/_authed/notifications'
 import { Route as AuthedOccupancyRouteImport } from './routes/_authed/occupancy'
 import { Route as AuthedReportsRouteImport } from './routes/_authed/reports'
 import { Route as AuthedReservationsRouteImport } from './routes/_authed/reservations'
@@ -43,6 +44,11 @@ const AuthedAdminRoute = AuthedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedNotificationsRoute = AuthedNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const AuthedOccupancyRoute = AuthedOccupancyRouteImport.update({
   id: '/occupancy',
   path: '/occupancy',
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin': typeof AuthedAdminRoute
+  '/notifications': typeof AuthedNotificationsRoute
   '/occupancy': typeof AuthedOccupancyRoute
   '/reports': typeof AuthedReportsRoute
   '/reservations': typeof AuthedReservationsRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin': typeof AuthedAdminRoute
+  '/notifications': typeof AuthedNotificationsRoute
   '/occupancy': typeof AuthedOccupancyRoute
   '/reports': typeof AuthedReportsRoute
   '/reservations': typeof AuthedReservationsRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/_authed/admin': typeof AuthedAdminRoute
+  '/_authed/notifications': typeof AuthedNotificationsRoute
   '/_authed/occupancy': typeof AuthedOccupancyRoute
   '/_authed/reports': typeof AuthedReportsRoute
   '/_authed/reservations': typeof AuthedReservationsRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/admin'
+    | '/notifications'
     | '/occupancy'
     | '/reports'
     | '/reservations'
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/admin'
+    | '/notifications'
     | '/occupancy'
     | '/reports'
     | '/reservations'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/_authed/admin'
+    | '/_authed/notifications'
     | '/_authed/occupancy'
     | '/_authed/reports'
     | '/_authed/reservations'
@@ -173,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/notifications': {
+      id: '/_authed/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthedNotificationsRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/occupancy': {
       id: '/_authed/occupancy'
       path: '/occupancy'
@@ -206,6 +225,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthedRouteChildren {
   AuthedAdminRoute: typeof AuthedAdminRoute
+  AuthedNotificationsRoute: typeof AuthedNotificationsRoute
   AuthedOccupancyRoute: typeof AuthedOccupancyRoute
   AuthedReportsRoute: typeof AuthedReportsRoute
   AuthedReservationsRoute: typeof AuthedReservationsRoute
@@ -215,6 +235,7 @@ interface AuthedRouteChildren {
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedAdminRoute: AuthedAdminRoute,
+  AuthedNotificationsRoute: AuthedNotificationsRoute,
   AuthedOccupancyRoute: AuthedOccupancyRoute,
   AuthedReportsRoute: AuthedReportsRoute,
   AuthedReservationsRoute: AuthedReservationsRoute,
@@ -233,3 +254,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

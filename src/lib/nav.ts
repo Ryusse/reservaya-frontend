@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+	Bell,
 	Building2,
 	Calendar,
 	CalendarDays,
@@ -24,6 +25,12 @@ export const navItems: NavItem[] = [
 		label: "Mis reservas",
 		to: "/reservations",
 		icon: CalendarDays,
+		roles: [Role.User],
+	},
+	{
+		label: "Notificaciones",
+		to: "/notifications",
+		icon: Bell,
 		roles: [Role.User],
 	},
 	{ label: "Espacios", to: "/admin", icon: Building2, roles: [Role.Admin] },
