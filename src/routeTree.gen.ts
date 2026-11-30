@@ -14,7 +14,9 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
+import { Route as AuthedNotificationsRouteImport } from './routes/_authed/notifications'
 import { Route as AuthedOccupancyRouteImport } from './routes/_authed/occupancy'
+import { Route as AuthedReportsRouteImport } from './routes/_authed/reports'
 import { Route as AuthedReservationsRouteImport } from './routes/_authed/reservations'
 import { Route as AuthedSpacesRouteImport } from './routes/_authed/spaces'
 
@@ -42,9 +44,19 @@ const AuthedAdminRoute = AuthedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedNotificationsRoute = AuthedNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const AuthedOccupancyRoute = AuthedOccupancyRouteImport.update({
   id: '/occupancy',
   path: '/occupancy',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedReportsRoute = AuthedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedReservationsRoute = AuthedReservationsRouteImport.update({
@@ -63,7 +75,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin': typeof AuthedAdminRoute
+  '/notifications': typeof AuthedNotificationsRoute
   '/occupancy': typeof AuthedOccupancyRoute
+  '/reports': typeof AuthedReportsRoute
   '/reservations': typeof AuthedReservationsRoute
   '/spaces': typeof AuthedSpacesRoute
 }
@@ -71,7 +85,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin': typeof AuthedAdminRoute
+  '/notifications': typeof AuthedNotificationsRoute
   '/occupancy': typeof AuthedOccupancyRoute
+  '/reports': typeof AuthedReportsRoute
   '/reservations': typeof AuthedReservationsRoute
   '/spaces': typeof AuthedSpacesRoute
   '/': typeof AuthedIndexRoute
@@ -82,7 +98,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/_authed/admin': typeof AuthedAdminRoute
+  '/_authed/notifications': typeof AuthedNotificationsRoute
   '/_authed/occupancy': typeof AuthedOccupancyRoute
+  '/_authed/reports': typeof AuthedReportsRoute
   '/_authed/reservations': typeof AuthedReservationsRoute
   '/_authed/spaces': typeof AuthedSpacesRoute
   '/_authed/': typeof AuthedIndexRoute
@@ -94,7 +112,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/admin'
+    | '/notifications'
     | '/occupancy'
+    | '/reports'
     | '/reservations'
     | '/spaces'
   fileRoutesByTo: FileRoutesByTo
@@ -102,7 +122,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/admin'
+    | '/notifications'
     | '/occupancy'
+    | '/reports'
     | '/reservations'
     | '/spaces'
     | '/'
@@ -112,7 +134,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/_authed/admin'
+    | '/_authed/notifications'
     | '/_authed/occupancy'
+    | '/_authed/reports'
     | '/_authed/reservations'
     | '/_authed/spaces'
     | '/_authed/'
@@ -161,11 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/notifications': {
+      id: '/_authed/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthedNotificationsRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/occupancy': {
       id: '/_authed/occupancy'
       path: '/occupancy'
       fullPath: '/occupancy'
       preLoaderRoute: typeof AuthedOccupancyRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/reports': {
+      id: '/_authed/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthedReportsRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/reservations': {
@@ -187,7 +225,9 @@ declare module '@tanstack/react-router' {
 
 interface AuthedRouteChildren {
   AuthedAdminRoute: typeof AuthedAdminRoute
+  AuthedNotificationsRoute: typeof AuthedNotificationsRoute
   AuthedOccupancyRoute: typeof AuthedOccupancyRoute
+  AuthedReportsRoute: typeof AuthedReportsRoute
   AuthedReservationsRoute: typeof AuthedReservationsRoute
   AuthedSpacesRoute: typeof AuthedSpacesRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
@@ -195,7 +235,9 @@ interface AuthedRouteChildren {
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedAdminRoute: AuthedAdminRoute,
+  AuthedNotificationsRoute: AuthedNotificationsRoute,
   AuthedOccupancyRoute: AuthedOccupancyRoute,
+  AuthedReportsRoute: AuthedReportsRoute,
   AuthedReservationsRoute: AuthedReservationsRoute,
   AuthedSpacesRoute: AuthedSpacesRoute,
   AuthedIndexRoute: AuthedIndexRoute,
