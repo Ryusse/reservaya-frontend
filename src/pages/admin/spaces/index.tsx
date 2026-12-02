@@ -1,14 +1,7 @@
-import {
-	Button,
-	Flex,
-	Heading,
-	Spinner,
-	Stack,
-	Table,
-	Text,
-} from "@chakra-ui/react";
+import { Button, Flex, Heading, Spinner, Stack, Text } from "@chakra-ui/react";
 import { useState } from "react";
 
+import { AdminSpaceList } from "#/components/spaces/admin-space-list";
 import { DeactivateSpaceDialog } from "#/components/spaces/deactivate-space-dialog";
 import { SpaceFormDialog } from "#/components/spaces/space-form-dialog";
 import { useSpaces } from "#/hooks/use-spaces";
@@ -35,10 +28,12 @@ export function AdminSpacesPage() {
 
 	return (
 		<>
-			<Stack gap="6" maxW="5xl">
-				<Flex justify="space-between" align="center" gap="4">
+			<Stack gap={{ base: 5, md: 6 }} maxW="5xl">
+				<Flex justify="space-between" align="center" gap="4" wrap="wrap">
 					<Heading size="2xl">Espacios</Heading>
-					<Button onClick={openCreate}>Nuevo espacio</Button>
+					<Button onClick={openCreate} size={{ base: "sm", md: "md" }}>
+						Nuevo espacio
+					</Button>
 				</Flex>
 
 				{spaces.isPending ? (
@@ -48,54 +43,11 @@ export function AdminSpacesPage() {
 				) : isEmpty ? (
 					<Text color="fg.muted">No hay espacios activos.</Text>
 				) : (
-					<Table.ScrollArea borderWidth="1px" rounded="md">
-						<Table.Root>
-							<Table.Header>
-								<Table.Row>
-									<Table.ColumnHeader>Nombre</Table.ColumnHeader>
-									<Table.ColumnHeader>Ubicación</Table.ColumnHeader>
-									<Table.ColumnHeader>Capacidad</Table.ColumnHeader>
-									<Table.ColumnHeader>Horario</Table.ColumnHeader>
-									<Table.ColumnHeader textAlign="end">
-										Acciones
-									</Table.ColumnHeader>
-								</Table.Row>
-							</Table.Header>
-							<Table.Body>
-								{spaces.data.map((space) => (
-									<Table.Row key={space.id}>
-										<Table.Cell>{space.name}</Table.Cell>
-										<Table.Cell>{space.location}</Table.Cell>
-										<Table.Cell>{space.capacity}</Table.Cell>
-										<Table.Cell>
-											{space.startTime && space.endTime
-												? `${space.startTime}–${space.endTime}`
-												: "—"}
-										</Table.Cell>
-										<Table.Cell>
-											<Flex gap="2" justify="end">
-												<Button
-													size="xs"
-													variant="outline"
-													onClick={() => openEdit(space)}
-												>
-													Editar
-												</Button>
-												<Button
-													size="xs"
-													variant="outline"
-													colorPalette="red"
-													onClick={() => setToDeactivate(space)}
-												>
-													Dar de baja
-												</Button>
-											</Flex>
-										</Table.Cell>
-									</Table.Row>
-								))}
-							</Table.Body>
-						</Table.Root>
-					</Table.ScrollArea>
+					<AdminSpaceList
+						spaces={spaces.data}
+						onEdit={openEdit}
+						onDeactivate={setToDeactivate}
+					/>
 				)}
 			</Stack>
 
