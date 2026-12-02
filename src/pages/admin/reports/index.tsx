@@ -1,9 +1,9 @@
 import {
 	Field,
-	Flex,
 	Heading,
 	Input,
 	NativeSelect,
+	SimpleGrid,
 	Spinner,
 	Stack,
 	Text,
@@ -45,11 +45,15 @@ export function AdminReportsPage({
 	);
 
 	return (
-		<Stack gap="6" maxW="6xl">
+		<Stack gap={{ base: 5, md: 6 }} maxW="6xl">
 			<ReportsHeader from={from} to={to} />
 
-			<Flex gap="4" wrap="wrap" align="end">
-				<Field.Root maxW="200px">
+			<SimpleGrid
+				columns={{ base: 1, sm: 2, lg: 3 }}
+				gap="4"
+				maxW={{ lg: "3xl" }}
+			>
+				<Field.Root>
 					<Field.Label>Desde</Field.Label>
 					<Input
 						type="date"
@@ -62,7 +66,7 @@ export function AdminReportsPage({
 						}
 					/>
 				</Field.Root>
-				<Field.Root maxW="200px">
+				<Field.Root>
 					<Field.Label>Hasta</Field.Label>
 					<Input
 						type="date"
@@ -72,7 +76,7 @@ export function AdminReportsPage({
 						}
 					/>
 				</Field.Root>
-				<Field.Root maxW="260px">
+				<Field.Root gridColumn={{ sm: "span 2", lg: "auto" }}>
 					<Field.Label>Espacio</Field.Label>
 					<NativeSelect.Root>
 						<NativeSelect.Field
@@ -95,9 +99,9 @@ export function AdminReportsPage({
 						<NativeSelect.Indicator />
 					</NativeSelect.Root>
 				</Field.Root>
-			</Flex>
+			</SimpleGrid>
 
-			<Text color="fg.muted" fontSize="sm">
+			<Text color="fg.muted" fontSize="sm" mt="-2">
 				Máximo {MAX_PERIOD_DAYS} días por consulta.
 			</Text>
 
