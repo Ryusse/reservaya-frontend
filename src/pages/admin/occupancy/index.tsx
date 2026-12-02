@@ -1,9 +1,9 @@
 import {
 	Field,
-	Flex,
 	Heading,
 	Input,
 	NativeSelect,
+	SimpleGrid,
 	Spinner,
 	Stack,
 	Text,
@@ -61,11 +61,11 @@ export function AdminOccupancyPage({
 	);
 
 	return (
-		<Stack gap="6" maxW="5xl">
+		<Stack gap={{ base: 5, md: 6 }} maxW="5xl">
 			<Heading size="2xl">Ocupación de espacios</Heading>
 
-			<Flex gap="4" wrap="wrap" align="end">
-				<Field.Root maxW="200px">
+			<SimpleGrid columns={{ base: 2, md: 3, xl: 5 }} gap="4">
+				<Field.Root gridColumn={{ base: "span 2", md: "auto" }}>
 					<Field.Label>Desde</Field.Label>
 					<Input
 						type="date"
@@ -78,7 +78,7 @@ export function AdminOccupancyPage({
 						}
 					/>
 				</Field.Root>
-				<Field.Root maxW="200px">
+				<Field.Root gridColumn={{ base: "span 2", md: "auto" }}>
 					<Field.Label>Hasta</Field.Label>
 					<Input
 						type="date"
@@ -88,7 +88,7 @@ export function AdminOccupancyPage({
 						}
 					/>
 				</Field.Root>
-				<Field.Root maxW="260px">
+				<Field.Root gridColumn={{ base: "span 2", md: "auto" }}>
 					<Field.Label>Espacio</Field.Label>
 					<NativeSelect.Root>
 						<NativeSelect.Field
@@ -111,7 +111,7 @@ export function AdminOccupancyPage({
 						<NativeSelect.Indicator />
 					</NativeSelect.Root>
 				</Field.Root>
-				<Field.Root maxW="130px">
+				<Field.Root>
 					<Field.Label>Desde hora</Field.Label>
 					<NativeSelect.Root>
 						<NativeSelect.Field
@@ -128,7 +128,7 @@ export function AdminOccupancyPage({
 						<NativeSelect.Indicator />
 					</NativeSelect.Root>
 				</Field.Root>
-				<Field.Root maxW="130px">
+				<Field.Root>
 					<Field.Label>Hasta hora</Field.Label>
 					<NativeSelect.Root>
 						<NativeSelect.Field
@@ -145,7 +145,7 @@ export function AdminOccupancyPage({
 						<NativeSelect.Indicator />
 					</NativeSelect.Root>
 				</Field.Root>
-			</Flex>
+			</SimpleGrid>
 
 			{invalid ? (
 				<Text color="fg.error">{invalid}</Text>
