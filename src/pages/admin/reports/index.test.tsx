@@ -111,7 +111,8 @@ describe("AdminReportsPage", () => {
 		expect(await screen.findByText("50 %")).toBeInTheDocument();
 		expect(await screen.findByText("Ana")).toBeInTheDocument();
 		expect(await screen.findByText("Luis")).toBeInTheDocument();
-		expect(await screen.findByText("Cancelada")).toBeInTheDocument();
+		expect(await screen.findAllByText("Cancelada")).toHaveLength(2);
+		expect(screen.getByText("Luis · 1 cupo")).toBeInTheDocument();
 		expect(reportsService.getReport).toHaveBeenCalledWith({
 			from: "2026-11-03",
 			to: "2026-11-03",
