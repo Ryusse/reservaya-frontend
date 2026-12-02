@@ -20,7 +20,7 @@ export function OccupancyHeatmap({ spaces }: OccupancyHeatmapProps) {
 		<Stack gap="3">
 			<Box overflowX="auto" pb="2">
 				<Stack gap="1" minW="max-content">
-					<Flex gap="1" pl="160px">
+					<Flex gap="1" pl={{ base: "112px", md: "160px" }}>
 						{hours.map((hour) => (
 							<Box key={hour} w="9" textAlign="center">
 								<Text fontSize="xs" color="fg.muted">
@@ -35,7 +35,19 @@ export function OccupancyHeatmap({ spaces }: OccupancyHeatmapProps) {
 						);
 						return (
 							<Flex key={space.id} align="center" gap="1">
-								<Text w="160px" pr="3" fontSize="sm" truncate>
+								<Text
+									w={{ base: "112px", md: "160px" }}
+									flexShrink="0"
+									pr="3"
+									fontSize="sm"
+									truncate
+									position="sticky"
+									left="0"
+									zIndex="1"
+									bg="bg"
+									alignSelf="stretch"
+									lineHeight="2.25rem"
+								>
 									{space.name}
 								</Text>
 								{hours.map((hour) => {

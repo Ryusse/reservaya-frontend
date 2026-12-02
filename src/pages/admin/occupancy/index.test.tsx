@@ -91,7 +91,7 @@ describe("AdminOccupancyPage", () => {
 				name: "Cabina Individual 2, 09:00: 100 % ocupado",
 			}),
 		).toBeInTheDocument();
-		expect(screen.getByText("Subutilizado")).toBeInTheDocument();
+		expect(screen.getAllByText("Subutilizado")).toHaveLength(2);
 	});
 
 	it("does not query the API for an invalid period", async () => {
